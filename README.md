@@ -4,44 +4,54 @@ Turn a folder of photos into a short reel. One half of the frame is the photo, t
 hexagon kaleidoscope. The photo changes every few frames while a line of text types itself out, letter by letter,
 then deletes itself so the clip loops.
 
-![vertical reel frames](examples/vertical.jpg)
+![the result: four frames from the reel](examples/vertical.jpg)
 
-## Setup
+## How to use it
 
-You need Python 3.9 or newer. Then, once:
+You need Python 3.9 or newer and the file `mosaic_reel.py` (download it, or clone this repo).
+
+### 1. Install (once)
+
+![installing](examples/1-install.png)
 
 ```
 pip install numpy opencv-python-headless Pillow imageio-ffmpeg
 ```
 
-Optional, if your photos are iPhone `.heic` files: `pip install pillow-heif`
+ffmpeg comes with `imageio-ffmpeg`, so there is nothing else to install. Using iPhone `.heic` photos? Also run `pip install pillow-heif`.
 
-## Use
+### 2. Put your photos in a folder
 
-Put your photos in a folder and run:
+![a folder of photos](examples/2-photos.png)
 
-```
-python mosaic_reel.py my_photos/
-```
+Any `.jpg`, `.png`, `.webp` (or `.heic`) files. 15 to 40 photos looks best.
 
-That makes `mosaic_reel.mp4` (1080x1920, ready for Reels / TikTok / Shorts).
+### 3. Run it
 
-Your own text, and a photo that lands exactly when the last letter is typed (a selfie works well):
+![running it](examples/3-run.png)
 
 ```
-python mosaic_reel.py my_photos/ -t "your first line\nyour second line" --hero me.jpg -o reel.mp4
+python mosaic_reel.py my_photos -t "am I a mosaic of\nall i have loved?" --hero my_photos/me.jpg -o reel.mp4
 ```
 
-Other shapes:
+- `-t` is the text. Use `\n` for a new line. Leave `-t` out to use the default line.
+- `--hero` is the photo that lands right as the last letter is typed (a selfie works well). Optional.
+- `-o` is the file to make. A 9 second reel takes about a minute.
+
+Then open `reel.mp4` and post it. That's it.
+
+## Other shapes
 
 ```
-python mosaic_reel.py my_photos/ -f square -t "every place\nstays with me"
-python mosaic_reel.py my_photos/ -f wide   -t "made of\neverything"
+python mosaic_reel.py my_photos -f square -t "every place\nstays with me"
+python mosaic_reel.py my_photos -f wide   -t "made of\neverything"
 ```
 
-| square (1080x1080) | wide (1920x1080) |
+| square, 1080x1080 | wide, 1920x1080 |
 | --- | --- |
 | ![square](examples/square.jpg) | ![wide](examples/wide.jpg) |
+
+The default `vertical` is 1080x1920, made for Reels, TikTok and Shorts.
 
 ## Options
 
@@ -58,6 +68,7 @@ python mosaic_reel.py my_photos/ -f wide   -t "made of\neverything"
 | `--audio` | add a song or sound (cut to the video length) | none |
 | `--focus-y` | which part of the photo to keep when cropping, 0 = top, 1 = bottom | `0.45` |
 | `--grain` | film grain, `0` = off | `3.5` |
+| `--quality` | video quality, lower is sharper but a bigger file | `23` |
 | `--seed` | change it to get a different shuffle and kaleidoscope | `904` |
 | `--seconds` | length when there is no text | `6` |
 | `--preview` | quick half-size render to check the timing | off |
@@ -66,9 +77,8 @@ Run `python mosaic_reel.py --help` to see them all.
 
 ## Tips
 
-- 15 to 40 photos looks best. With fewer, they repeat.
-- A reel takes about a minute to render. Use `--preview` while you experiment.
+- Use `--preview` while you experiment, then run it again without it.
 - Don't like the result? Change `--seed` and run it again.
-- On Windows, quote the text with double quotes as above. The `\n` is typed as two characters, not a real new line.
+- Always put the text in double quotes. The `\n` is typed as two characters, not a real new line.
 
-The example pictures above were made from free [Pexels](https://www.pexels.com) footage.
+The pictures above were made from free [Pexels](https://www.pexels.com) footage. The terminal screenshots show real output from running the script.

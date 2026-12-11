@@ -68,7 +68,7 @@ class Settings:
     scale: float = 1.0                # 0.5 = quick half-resolution preview
     seed: int = 904
     audio: Optional[str] = None
-    crf: int = 17
+    crf: int = 23                     # video quality: lower = better but bigger file (18 = near lossless)
 
 
 # ---------------------------------------------------------------------------------------------------- photos
@@ -427,6 +427,7 @@ def main(argv=None) -> int:
     p.add_argument("--font", help="path to a .ttf/.otf font (default: Inter Bold, bundled)")
     p.add_argument("--font-size", type=int, help="text size in px (default: auto-fit)")
     p.add_argument("--audio", help="audio file to add (cut to the video length)")
+    p.add_argument("--quality", type=int, default=23, help="video quality 15-30: lower = sharper but bigger file")
     p.add_argument("--seed", type=int, default=904, help="change it for a different shuffle")
     p.add_argument("--preview", action="store_true", help="fast half-resolution render to check timing")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -440,7 +441,7 @@ def main(argv=None) -> int:
         photos = [x for x in photos if x != a.hero]
     s = Settings(text=a.text, format=a.format, fps=a.fps, cut=a.cut, hex_size=a.hex_size, hero=a.hero,
                  seconds=a.seconds, focus_y=a.focus_y, grain=a.grain, font=a.font, font_size=a.font_size,
-                 scale=0.5 if a.preview else 1.0, seed=a.seed, audio=a.audio)
+                 scale=0.5 if a.preview else 1.0, seed=a.seed, audio=a.audio, crf=a.quality)
     print(f"{len(photos)} photos -> {a.out} ({a.format}{', preview' if a.preview else ''})")
     t0 = time.time()
 
